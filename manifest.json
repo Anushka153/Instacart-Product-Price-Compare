@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Instacart Price Comparer",
+  "version": "1.0",
+  "description": "Compare prices across your Instacart stores instantly",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "https://www.instacart.com/*",
+    "https://productivity-tools-jet.vercel.app/*",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instacart.com/*"],
+      "js": ["content.js"],
+      "css": ["sidebar.css"]
+    }
+  ],
+  "icons": {
+    "48": "icons/icon48.png"
+  },
+  "action": {
+    "default_title": "Instacart Price Comparer"
+  }
+}
